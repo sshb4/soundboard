@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soundboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Soundboard</h1>
+            <p>click a sound. that's it. that's the site.</p>
+        </header>
+
+        <div class="search-row">
+            <input type="text" id="search" placeholder="find a sound..." autocomplete="off">
+            <button id="stop-all" type="button">stop all</button>
+        </div>
+
+        <main class="soundboard">
+            <div class="sound-grid" id="sound-grid"></div>
+            <p class="empty-message" id="empty-message" hidden>no sounds match that.</p>
+        </main>
+    </div>
+
+    <script>
+        // Sound list — add a new sound by adding one line here:
+        // { title: 'Name', file: 'sounds/file.mp3' }
+        const sounds = [
+            { title: 'Vine Boom', file: 'sounds/vine-boom-sound-effect.mp3' },
+            { title: 'Bruh', file: 'sounds/bruh.mp3' },
+            { title: 'Aughhh', file: 'sounds/aughhh.mp3' },
+            { title: 'Taco Bell Bong', file: 'sounds/tacobell.mp3' },
+            { title: 'Better Call Saul', file: 'sounds/better-call-saul.mp3' },
+            { title: 'Goku Drip', file: 'sounds/goku-drip.mp3' },
+            { title: 'Metal Gear Solid Alert', file: 'sounds/metal-gear-solid-alert.mp3' },
+            { title: 'Bottom Text', file: 'sounds/bottom-text.mp3' },
+            { title: 'Women Hahaha', file: 'sounds/women-hahaha.mp3' },
+            { title: 'SpongeBob Fail', file: 'sounds/spongebob-fail.mp3' },
+            { title: 'Error', file: 'sounds/error.mp3' },
+            { title: 'Windows Shutdown', file: 'sounds/windows-shutdown.mp3' },
+            { title: 'Wow', file: 'sounds/wow.mp3' },
+            { title: 'Owen Wilson Wow', file: 'sounds/owen-wilson-wow.mp3' },
+            { title: 'Sheeesh', file: 'sounds/sheeesh.mp3' },
+            { title: 'FBI Open Up', file: 'sounds/fbi-open-up.mp3' },
+            { title: 'A Few Moments Later', file: 'sounds/a-few-moments-later.mp3' },
+            { title: 'Wasted', file: 'sounds/wasted.mp3' },
+            { title: 'Look at This Dude', file: 'sounds/look-at-this-dude.mp3' },
+            { title: 'Goat Scream', file: 'sounds/goat-scream.mp3' },
+            { title: 'Minecraft Glass Break', file: 'sounds/minecraft-glass-break.mp3' },
+            { title: 'Holy Choir', file: 'sounds/holy-choir.mp3' },
+            { title: 'Roast', file: 'sounds/roast.mp3' },
+            { title: "Hell's Kitchen Dramatic", file: 'sounds/hellskitchen.mp3' },
+            { title: 'Noice', file: 'sounds/noice.mp3' },
+            { title: 'Why Are You Running', file: 'sounds/why-are-you-running.mp3' },
+            { title: 'Mario Kart', file: 'sounds/mario-kart.mp3' },
+            { title: 'EZ', file: 'sounds/ez.mp3' },
+            { title: 'Mission Failed', file: 'sounds/mission-failed.mp3' },
+            { title: 'Fatality', file: 'sounds/fatality.mp3' },
+            { title: 'Record Scratch', file: 'sounds/record-scratch.mp3' },
+            { title: 'Reverse', file: 'sounds/reverse.mp3' },
+            { title: 'Crickets', file: 'sounds/crickets.mp3' },
+            { title: 'Ba Dum Tsss', file: 'sounds/ba-dum-tsss.mp3' },
+            { title: 'Sorry Bro Whisper', file: 'sounds/sorry-bro-whisper.mp3' },
+            { title: 'Shots Fired', file: 'sounds/shots-fired.mp3' },
+            { title: 'Heart Go On Cringe', file: 'sounds/heart-go-on-cringe.mp3' },
+            { title: 'Shooting Stars', file: 'sounds/shooting-stars.mp3' },
+            { title: 'Elevator Music', file: 'sounds/elevator-music.mp3' },
+            { title: 'Curb Your Enthusiasm', file: 'sounds/curb-your-enthusiasm.mp3' },
+            { title: 'Seinfeld Theme', file: 'sounds/seinfeld-theme.mp3' },
+            { title: 'GTA San Andreas', file: 'sounds/gta-san-andreas.mp3' },
+            { title: 'Roundabout', file: 'sounds/roundabout.mp3' },
+            { title: 'To Be Continued', file: 'sounds/to-be-continued.mp3' },
+            { title: 'X Files Theme', file: 'sounds/x-files-theme.mp3' },
+            { title: 'John Cena', file: 'sounds/john-cena.mp3' },
+            { title: 'Damaged Coda', file: 'sounds/damagedcoda.mp3' },
+            { title: 'Thomas Tank Theme', file: 'sounds/thomas-tank-theme.mp3' },
+            { title: 'Goofy Beat', file: 'sounds/goofy-beat.mp3' },
+            { title: 'Duh Duh Duh', file: 'sounds/duh-duh-duh.mp3' },
+            { title: 'GTA Mission Passed', file: 'sounds/gta-mission-passed.mp3' },
+            { title: 'Bonk', file: 'sounds/bonk.mp3' },
+            { title: 'Do the Roar', file: 'sounds/do-the-roar.mp3' },
+            { title: 'Let Me Know', file: 'sounds/let-me-know.mp3' },
+            { title: 'Reeheeheehee', file: 'sounds/reeheeheehee.mp3' },
+            { title: 'Rickroll', file: 'sounds/rickroll.mp3' },
+            { title: 'Joshed Whistle', file: 'sounds/joshed-whistle.mp3' },
+            { title: 'Canon Event', file: 'sounds/canon-event.mp3' },
+            { title: 'Bark Bark', file: 'sounds/bark-bark.mp3' },
+            { title: 'Fart', file: 'sounds/fart.mp3' },
+            { title: 'Its Time (Mariah Carey)', file: 'sounds/its-time-mariah-carey.mp3' },
+            { title: 'Yipee', file: 'sounds/yipee.mp3' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('sound-grid');
+            const searchInput = document.getElementById('search');
+            const stopAllBtn = document.getElementById('stop-all');
+            const emptyMessage = document.getElementById('empty-message');
+            let currentlyPlaying = [];
+
+            // Build buttons from the sounds list
+            const audioObjects = {};
+            sounds.forEach((sound, index) => {
+                const button = document.createElement('button');
+                button.className = 'sound-btn';
+                button.type = 'button';
+                button.setAttribute('data-sound', 'sound' + index);
+                button.textContent = sound.title;
+                grid.appendChild(button);
+
+                const audio = new Audio(sound.file);
+                audio.preload = 'auto';
+                audioObjects['sound' + index] = audio;
+
+                audio.addEventListener('ended', function() {
+                    button.classList.remove('playing');
+                    currentlyPlaying = currentlyPlaying.filter(a => a !== audio);
+                });
+
+                audio.addEventListener('error', function() {
+                    console.warn('Could not load sound: ' + sound.file);
+                    button.classList.remove('playing');
+                    button.classList.add('broken');
+                });
+
+                button.addEventListener('click', function() {
+                    if (button.classList.contains('playing')) {
+                        audio.pause();
+                        audio.currentTime = 0;
+                        button.classList.remove('playing');
+                        currentlyPlaying = currentlyPlaying.filter(a => a !== audio);
+                    } else {
+                        audio.currentTime = 0;
+                        audio.play().then(() => {
+                            button.classList.add('playing');
+                            currentlyPlaying.push(audio);
+                        }).catch(error => {
+                            console.error('Error playing sound:', error);
+                        });
+                    }
+                });
+            });
+
+            // Stop all sounds
+            function stopAllSounds() {
+                currentlyPlaying.forEach(audio => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                });
+                currentlyPlaying = [];
+                document.querySelectorAll('.sound-btn').forEach(btn => btn.classList.remove('playing'));
+            }
+
+            stopAllBtn.addEventListener('click', stopAllSounds);
+
+            // Space bar stops all sounds
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space' && document.activeElement !== searchInput) {
+                    e.preventDefault();
+                    stopAllSounds();
+                }
+            });
+
+            // Search filter
+            searchInput.addEventListener('input', function() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+                document.querySelectorAll('.sound-btn').forEach(button => {
+                    const matches = button.textContent.toLowerCase().includes(query);
+                    button.style.display = matches ? '' : 'none';
+                    if (matches) visibleCount++;
+                });
+                emptyMessage.hidden = visibleCount > 0;
+            });
+
+            window.stopAllSounds = stopAllSounds;
+        });
+    </script>
+</body>
+</html>
